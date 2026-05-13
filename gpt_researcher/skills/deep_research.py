@@ -157,8 +157,8 @@ Format each question on a new line starting with 'Question: '"""}
             llm_provider=self.researcher.cfg.strategic_llm_provider,
             model=self.researcher.cfg.strategic_llm_model,
             temperature=0.4,
-            reasoning_effort=ReasoningEfforts.High.value,
-            max_tokens=1000
+            reasoning_effort=self.researcher.cfg.reasoning_effort,
+            max_tokens=self.researcher.cfg.strategic_token_limit,
         )
 
         lines = response.split('\n')
