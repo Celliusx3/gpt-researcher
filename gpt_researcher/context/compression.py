@@ -164,7 +164,7 @@ class ContextCompressor:
             direct_docs = [
                 Document(
                     page_content=doc.get('raw_content', ''),
-                    metadata=doc
+                    metadata={**doc, 'source': doc.get('url', '')}
                 )
                 for doc in self.documents[:max_results]
             ]
